@@ -1,0 +1,53 @@
+# Upptime checks these endpoints every 5 minutes from GitHub Actions. When one fails it opens an issue
+# labelled "status" and closes it when the endpoint recovers. The page in site/ draws the results;
+# Upptime's own status website is not used.
+owner: 0xfazm
+repo: replyan-status
+user-agent: 0xfazm
+
+# Assigned to every downtime issue, so GitHub notifies them.
+assignees:
+  - 0xfazm
+
+sites:
+  - name: Dashboard
+    slug: dashboard
+    url: https://app.replyan.com/app/login
+    maxResponseTime: 10000
+
+  # Also reports whether PostgreSQL and Redis answer: either one failing marks the API down.
+  - name: API
+    slug: api
+    url: https://app.replyan.com/api
+    maxResponseTime: 10000
+    __dangerous__body_down: '"failing"'
+
+  - name: Chat widget
+    slug: chat-widget
+    url: https://app.replyan.com/packs/js/sdk.js
+    maxResponseTime: 10000
+
+  # The webhook endpoints refuse an unsigned request with 401, which shows they are up
+  # without processing anything.
+  - name: WhatsApp and Instagram
+    slug: meta-webhooks
+    url: https://app.replyan.com/webhooks/instagram
+    expectedStatusCodes:
+      - 401
+    maxResponseTime: 10000
+
+  - name: Inbound email
+    slug: inbound-email
+    url: https://app.replyan.com/webhooks/resend
+    method: POST
+    expectedStatusCodes:
+      - 401
+    maxResponseTime: 10000
+
+  - name: MCP server
+    slug: mcp
+    url: https://app.replyan.com/mcp
+    method: POST
+    expectedStatusCodes:
+      - 401
+    maxResponseTime: 10000
