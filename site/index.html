@@ -27,14 +27,15 @@ main a:focus-visible,.rf a:focus-visible{outline:3px solid #a9c3fc;outline-offse
 .rh-site{position:relative;flex:none;margin-left:8px}
 .rh-site summary{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 10px;border-radius:12px;font-size:16px;list-style:none;cursor:pointer;user-select:none}
 .rh-site summary::-webkit-details-marker{display:none}
-.rh-site summary:hover,.rh-nav a:hover,.rh-nav a[aria-current]{background:rgb(255 255 255/.15)}
+.rh-site summary:hover,.rh-nav a[aria-current]{background:rgb(255 255 255/.15)}
+.rh-nav a:hover:not([aria-current]){background:rgb(255 255 255/.08)}
 .rh-menu{position:absolute;top:50px;left:0;z-index:60;width:270px;padding:8px;border-radius:18px;background:#fff;color:#17192b;box-shadow:0 30px 60px -20px rgb(18 21 79/.6)}
 .rh-menu a{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px}
 .rh-menu a:hover{background:#f5f7ff}
 .rh-menu svg{color:#4450d8}
 .rh-menu b{display:block;font-size:15px;font-weight:500;line-height:20px}
 .rh-menu small{display:block;color:#5d6180;font-size:14px;font-weight:400;line-height:20px}
-.rh-nav{display:flex;min-width:0;margin-left:14px;overflow:hidden}
+.rh-nav{display:flex;gap:4px;min-width:0;margin-left:14px;overflow:hidden}
 .rh-nav a{display:inline-flex;align-items:center;flex:none;height:44px;padding:0 13px;border-radius:12px;white-space:nowrap}
 .rh-fill{flex:1 1 0}
 .rh .rh-login{display:inline-flex;align-items:center;flex:none;height:40px;margin-left:10px;padding:0 18px;border-radius:99px;background:#fff;color:#17192b}
